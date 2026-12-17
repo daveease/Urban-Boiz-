@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URBAN BOIZ — THE FOUNDERS' CLASS | Set 2023</title>
+  <style>
+    :root {
+      --bg: #08090D;
+      --surface: #12151E;
+      --surface-alt: #1A1F2C;
+      --text: #F6F2E6;
+      --muted: #B5AC92;
+      --primary: #D4AF37;
+      --secondary: #F5D061;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.25rem;
+      background: rgba(10, 12, 18, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-title { font-weight: 800; letter-spacing: 0.12em; color: var(--primary); font-size: 0.95rem; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); }
+    .btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .btn-gold {
+      background: var(--primary);
+      color: #090A0F;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .card {
+      background: rgba(18, 21, 30, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 3rem); margin: 0.4rem 0; line-height: 1.12; }
+    h2 { color: var(--primary); font-size: 1.3rem; margin: 0 0 0.75rem; }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(70px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .count-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 0.5rem;
+      text-align: center;
+    }
+    .count-num { font-size: 1.7rem; font-weight: 800; color: var(--secondary); }
+    .count-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .bg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.55rem;
+    }
+    .bg-btn {
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.78rem;
+      text-align: left;
+    }
+    .bg-btn.active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .leader-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding: 0.85rem 0;
+    }
+    .faq-item:first-of-type { border-top: none; }
+    .faq-q { font-weight: 700; color: var(--secondary); margin-bottom: 0.3rem; }
+    .faq-a { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin: 0; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+    input, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0B0D14;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    form { display: grid; gap: 0.65rem; }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 128 128" aria-hidden="true">
+        <circle cx="64" cy="64" r="58" fill="#0C0D12" stroke="#D4AF37" stroke-width="4"/>
+        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#F5D061" font-family="Georgia, serif" font-size="48" font-weight="700">UB</text>
+      </svg>
+      <div>
+        <div class="brand-title">URBAN BOIZ</div>
+        <div class="brand-sub">THE FOUNDERS' CLASS • SET 2023</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:0.5rem;">
+      <a href="#backgrounds" class="btn">Backgrounds</a>
+      <a href="#auth" class="btn btn-gold">Join / Login</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div style="font-size:0.75rem; letter-spacing:0.14em; color:var(--primary); font-weight:700; text-transform:uppercase;">
+        St. Michael's Boys Secondary School, Eziora, Ozubulu • Set 2023
+      </div>
+      <h1>URBAN BOIZ — THE FOUNDERS' CLASS</h1>
+      <p style="color:var(--secondary); font-weight:600; font-size:1.05rem; margin:0.25rem 0 0.75rem;">
+        One class. One legacy. One family.
+      </p>
+      <p style="color:var(--muted); margin:0; max-width:720px; line-height:1.6;">
+        Proudly sponsored by DaveEase Technologies Limited • Main Administrator: Agbata David.
+        Default environment: <strong>Royal Black &amp; Gold</strong>.
+      </p>
+    </section>
+
+    <section class="card" id="countdown">
+      <h2>Anniversary Countdown — September 20, 2027</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin:0;">
+        Founded on September 20. Counting down to our next milestone on <strong>September 20, 2027</strong>.
+      </p>
+      <div class="countdown-grid">
+        <div class="count-box"><div class="count-num" id="cd-days">--</div><div class="count-lbl">Days</div></div>
+        <div class="count-box"><div class="count-num" id="cd-hours">--</div><div class="count-lbl">Hours</div></div>
+        <div class="count-box"><div class="count-num" id="cd-mins">--</div><div class="count-lbl">Minutes</div></div>
+        <div class="count-box"><div class="count-num" id="cd-secs">--</div><div class="count-lbl">Seconds</div></div>
+      </div>
+    </section>
+
+    <section class="card" id="backgrounds">
+      <h2>Background Selector (Default: Royal Black &amp; Gold)</h2>
+      <p style="color:var(--muted); font-size:0.86rem; margin:0 0 0.85rem;">
+        Choose any background environment below. Your selection is saved independently in your browser.
+      </p>
+      <div class="bg-grid" id="bg-grid"></div>
+    </section>
+
+    <section class="card" id="leadership">
+      <h2>Official Leadership</h2>
+      <div class="leaders-grid">
+        <article class="leader-card">
+          <div style="font-size:0.72rem; color:var(--primary); font-weight:700; text-transform:uppercase;">President</div>
+          <h3 style="margin:0.25rem 0;">Okongwu Ikedi</h3>
+          <div style="font-size:0.84rem; color:var(--secondary);">Nickname: <strong>SK Lord</strong></div>
+        </article>
+        <article class="leader-card">
+          <div style="font-size:0.72rem; color:#38BDF8; font-weight:700; text-transform:uppercase;">Vice President</div>
+          <h3 style="margin:0.25rem 0;">Anunobi Chiagozie</h3>
+          <div style="font-size:0.84rem; color:var(--secondary);">Nickname: <strong>Voltage</strong></div>
+        </article>
+        <article class="leader-card">
+          <div style="font-size:0.72rem; color:#A855F7; font-weight:700; text-transform:uppercase;">Tech Manager / Web Admin</div>
+          <h3 style="margin:0.25rem 0;">Agbata David</h3>
+          <div style="font-size:0.84rem; color:var(--secondary);">Nickname: <strong>Davelins Fx</strong></div>
+        </article>
+        <article class="leader-card">
+          <div style="font-size:0.72rem; color:#10B981; font-weight:700; text-transform:uppercase;">Group Administrator</div>
+          <h3 style="margin:0.25rem 0;">Ezeaka Chineye</h3>
+          <div style="font-size:0.84rem; color:var(--secondary);">Nickname: <strong>Paulo Fx</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="faqs">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <div class="faq-q">What is URBAN BOIZ — THE FOUNDERS' CLASS?</div>
+        <p class="faq-a">It is the Set 2023 alumni brotherhood of St. Michael's Boys Secondary School, Eziora, Ozubulu, united under the motto "One class. One legacy. One family."</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I join as a member?</div>
+        <p class="faq-a">Submit your registration below. Every new account starts in PENDING status until reviewed and approved by the administrator.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I change the website background?</div>
+        <p class="faq-a">Yes. Royal Black &amp; Gold is the default, and you can switch to any of the selectable backgrounds in the Background Selector above at any time.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">When is the next group anniversary?</div>
+        <p class="faq-a">Our group started on September 20, and the live countdown tracks our next milestone on September 20, 2027.</p>
+      </div>
+    </section>
+
+    <section class="two-col" id="auth">
+      <div class="card">
+        <h2>Member Registration</h2>
+        <div id="reg-msg" style="font-size:0.84rem; color:var(--secondary); margin-bottom:0.6rem;"></div>
+        <form id="reg-form">
+          <input required name="fullName" placeholder="Full Name" />
+          <input name="nickname" placeholder="Nickname (optional)" />
+          <input required type="email" name="email" placeholder="Email Address" />
+          <input required type="password" minlength="8" name="password" placeholder="Password (min 8 chars)" />
+          <button class="btn btn-gold" type="submit">Submit Registration (PENDING)</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Backend API Preview (Express + Neon)</h2>
+        <p style="color:var(--muted); font-size:0.84rem; margin:0 0 0.7rem;">
+          Full backend lives in <code>backend/src/server.js</code> and <code>backend/src/routes/index.js</code>.
+        </p>
+        <ul style="color:var(--muted); font-size:0.84rem; line-height:1.7; padding-left:1.1rem; margin:0;">
+          <li><code>GET /api/health</code> — Database &amp; API status</li>
+          <li><code>GET /api/public/overview</code> — Leaders, events, FAQs, settings</li>
+          <li><code>POST /api/auth/register</code> — Creates <strong>PENDING</strong> user</li>
+          <li><code>POST /api/auth/login</code> — Approved users only</li>
+          <li><code>PATCH /api/admin/users/:id/status</code> — Admin approval/rejection</li>
+          <li><code>GET /api/community/feed</code> &amp; <code>/messages</code> — Members only</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BACKGROUNDS = [
+      { id: 'royal-black-gold', name: 'Royal Black & Gold', bg: '#08090D', primary: '#D4AF37', secondary: '#F5D061' },
+      { id: 'electric-blue', name: 'Electric Blue Universe', bg: '#070D1A', primary: '#38BDF8', secondary: '#2563EB' },
+      { id: 'purple-galaxy', name: 'Purple Galaxy', bg: '#0E0817', primary: '#A855F7', secondary: '#EC4899' },
+      { id: 'emerald-dimension', name: 'Emerald Green Dimension', bg: '#06120E', primary: '#10B981', secondary: '#34D399' },
+      { id: 'crimson-universe', name: 'Crimson Red Universe', bg: '#14070A', primary: '#E11D48', secondary: '#FB7185' },
+      { id: 'silver-chrome', name: 'Silver Chrome Dimension', bg: '#0B0C0E', primary: '#E2E8F0', secondary: '#94A3B8' },
+      { id: 'cyber-neon', name: 'Cyber Neon City', bg: '#060813', primary: '#06B6D4', secondary: '#EC4899' },
+      { id: 'golden-cosmic', name: 'Golden Cosmic Universe', bg: '#120B03', primary: '#F59E0B', secondary: '#FDE047' },
+      { id: 'arctic-ice', name: 'Arctic Ice Dimension', bg: '#081724', primary: '#7DD3FC', secondary: '#E0F2FE' },
+      { id: 'aurora-dream', name: 'Aurora Dreamscape', bg: '#061116', primary: '#2DD4BF', secondary: '#818CF8' }
+    ];
+
+    let activeBg = BACKGROUNDS.find(b => b.id === localStorage.getItem('ub_bg_v2')) || BACKGROUNDS[0];
+    const grid = document.getElementById('bg-grid');
+    function applyBg(b) {
+      activeBg = b;
+      localStorage.setItem('ub_bg_v2', b.id);
+      document.documentElement.style.setProperty('--bg', b.bg);
+      document.documentElement.style.setProperty('--primary', b.primary);
+      document.documentElement.style.setProperty('--secondary', b.secondary);
+      document.querySelectorAll('.bg-btn').forEach(el => el.classList.toggle('active', el.dataset.id === b.id));
+    }
+    BACKGROUNDS.forEach(b => {
+      const btn = document.createElement('button');
+      btn.className = 'bg-btn' + (b.id === activeBg.id ? ' active' : '');
+      btn.dataset.id = b.id;
+      btn.textContent = b.name;
+      btn.onclick = () => applyBg(b);
+      grid.appendChild(btn);
+    });
+    applyBg(activeBg);
+
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+    const stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.9 + 0.5,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25
+    }));
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = activeBg.primary;
+      stars.forEach(s => {
+        s.x = (s.x + s.vx + canvas.width) % canvas.width;
+        s.y = (s.y + s.vy + canvas.height) % canvas.height;
+        ctx.globalAlpha = 0.45;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    const target = new Date('2027-09-20T00:00:00').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
+      document.getElementById('cd-hours').textContent = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById('cd-mins').textContent = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('cd-secs').textContent = Math.floor((diff % 60000) / 1000);
+    }
+    updateCountdown(); setInterval(updateCountdown, 1000);
+
+    document.getElementById('reg-form').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('reg-msg').textContent =
+        'Registration submitted with status PENDING. Administrator approval is required.';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
